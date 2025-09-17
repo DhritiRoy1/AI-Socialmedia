@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+<link rel="stylesheet" href="styles.css">
+<title>Frontend Mentor | Bento grid</title>
+<style>
+  body,html{
+    height:100%;
+  }
+  body {
+    background: #f6f7fa;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    font-family: 'Inter', 'Poppins', 'Montserrat', Arial, sans-serif;
+    color: #323242; /* Default text color */
+  }
+  .container {
+    background: #e9e4e4;
+    border-radius: 18px;
+    padding: 40px 36px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    column-gap: 38px;
+    box-shadow: 0 2px 32px #0001, 0 1.5px 4px #0001;
+    max-width: 1100px;
+    width: 90%;
+    height: 100vh;
+  }
+  .first-column {
+    display: grid;
+    grid-template-rows: 50vh 50vh; /* grow to fit content */
+    row-gap: 28px;
+  }
+  .grid-item {
+    border-radius: 14px;
+    padding: 10px 22px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .item-peach {
+    background: #faf3e9;
+    font-size: clamp(1rem, 1.5vw, 2rem);
+    grid-row: 1 / span 1;
+  }
+  .item-yellow {
+    background: #ffd36a;
+    font-size: clamp(1rem, 1.5vw, 2rem);
+    gap:10px;
+    grid-row: 2 / span 1;
+  }
+  .item-yellow .card-content {
+    width: 100%;
+  }
+  .button {
+    background: #FFD36A;
+    color: #8B5CF6;
+    border: none;
+    border-radius: 24px;
+    font-size: 18px;
+    padding: 10px 28px;
+    margin-top: 14px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .rest-of-the-columns {
+    max-height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: repeat(3, 32vh);
+    column-gap: 22px;
+    min-width: 0;
+    row-gap: 28px;
+  }
+  .item-purple {
+    background-color: #8B5CF6;
+    color: #fff;
+    border-radius: 14px;
+    grid-column: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .item-purple h1 {
+    font-size: 2.2rem;
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+  }
+  .item-purple h1 span {
+    color: #FFD36A;
+    font-weight: 600;
+    font-size: 44px;
+  }
+  .star-img {
+    width: 90px;
+    height: 18px;
+    margin-bottom: 8px;
+  }
+  .small-note {
+    color: #d9cfff;
+    font-size: 16px;
+    margin: 2px 0 0 0;
+  }
+  .tile-white {
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px 22px;
+    font-family: sans-serif;
+    font-size: clamp(1rem, 1.4vw, 2rem);
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .tile-yellow-light {
+    background: #FFD36A;
+    border-radius: 14px;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding-left:38px;
+  }
+  .tile-purple-light {
+    background: #E6D7FF;
+    border-radius: 14px;
+    padding: 28px 20px;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #2b2440;
+    grid-column: 3;
+    grid-row: 1/ span 2;
+    box-sizing: border-box;
+  }
+  .large-tile {
+    grid-column: 2 / span 2;
+    background: #8B5CF6;
+    color: #fff;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 28px 38px;
+    box-sizing: border-box;
+    text-align: left;
+    min-height: 200px;
+    box-sizing: border-box;
+  }
+  .large-tile h2 {
+    font-size: 1.7rem;
+    font-weight: 500;
+    margin: 0;
+  }
+  .large-tile h2 + div {
+    font-size: 36px;
+    font-weight: 600;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .large-tile .growth-percentage {
+    font-size: 18px;
+    font-weight: 400;
+    color: #68FD9A;
+  }
+  .large-tile .followers-total {
+    font-size: 18px;
+    color: #ffd36a;
+  }
+  .attribution {
+    font-size: 11px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .attribution a {
+    color: hsl(228, 45%, 44%);
+  }
+
+  /* Specific styles for the second yellow tile */
+  .tile-yellow-light .schedule-info {
+    background: #fff;
+    border-radius: 10px;
+    padding: 6px 16px;
+    color: #8B5CF6;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .tile-yellow-light .dots-container {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .tile-yellow-light .dot {
+    width: 14px;
+    height: 14px;
+    background: #CFC2F2;
+    border-radius: 50%;
+  }
+  .tile-yellow-light .dot-active {
+    background: #8B5CF6;
+  }
+
+  /* Specific styles for the light purple tile */
+  .tile-purple-light .chart-container {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 10px 4px 10px;
+  }
+  .tile-purple-light .chart-label {
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: #323242;
+  }
+  .tile-purple-light .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+  }
+  .tile-purple-light .bar {
+    width: 9px;
+    background: #8B5CF6;
+    border-radius: 6px;
+  }
+  .tile-purple-light .bar-1 { height: 12px; }
+  .tile-purple-light .bar-2 { height: 22px; }
+  .tile-purple-light .bar-3 { height: 34px; }
+  .tile-purple-light .bar-4 { height: 24px; }
+  .tile-purple-light .chart-note {
+    font-size: 12px;
+    color: #4E4E65;
+    margin-top: 10px;
+  }
+  .tile-purple-light h3 {
+    font-weight: 600;
+    margin: 0 0 10px 0;
+  }
+  .tile-purple-light .most-active-label {
+    color: #8B5CF6;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  
+
+  /* Responsive layout adjustments 
+  @media (max-width: 1100px) {
+    .container {
+      display: block;
+      padding: 16px;
+    }
+    .rest-of-the-columns {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      margin-top: 28px;
+    }
+    .large-tile, .item-purple {
+      grid-column: unset;
+    }
+    .large-tile {
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+    }
+  }
+  */
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="first-column">
+    <div class="grid-item item-peach">
+      <h2>Create and schedule content <span style="color:#8B5CF6; font-style: italic;">quicker.</span></h2>
+      <button class="button" style="margin-top: -10px; font-weight: bold;">Create Post</button>
+    </div>
+    <div class="grid-item item-yellow">
+      <h2>Write your content using AI.</h2>
+      <img src = "assets/images/illustration-ai-content.webp" style="height:55%; width:auto; margin-top:-15%;" >
+    </div>
+  </div>
+
+  <div class="rest-of-the-columns">
+    <div class="item-purple">
+      <h1>
+        Social Media <span class="large-text">10x</span> <br>
+        <em>Faster</em> with AI
+      </h1>
+      <img src="./assets/images/illustration-five-stars.webp" alt="five stars" class="star-img">
+      <p class="small-note">Over 4,000 5-star reviews</p>
+    </div>
+
+    <div class="tile-white"><img src = "assets/images/illustration-multiple-platforms.webp" style="width:350px;height:auto">
+      <p>Manage<br> multiple<br> accounts and <br>platforms.</p>
+    </div>
+    <div class="tile-yellow-light">
+      <h3>Maintain a consistent posting schedule.</h3>
+      <img src="assets/images/illustration-consistent-schedule.webp" style="height:50%;width:65%;">
+    </div>
+    <div class="tile-purple-light">
+      <h3>Schedule to social media.</h3>
+      <img src="assets/images/illustration-schedule-posts.webp"style="height: 50%;">
+      <p class="chart-note">Optimize post timings to publish content at the perfect time for your audience.</p>
+    </div>
+    <div class="tile-white">
+      <p class="large-number"><span style="font-size: clamp(1rem, 5vh, 5vh);">&gt;56%</span></p>
+      <span style="font-size:20px; font-weight: normal; margin-top:-20px;">faster audience growth</span>
+      <img src="assets/images/illustration-audience-growth.webp" style = "height:30%; margin-top:15px;">
+    </div>
+    <div class="large-tile">
+      <img src = "assets/images/illustration-grow-followers.webp" style="height: 100%;">
+      <h2>Grow followers with non-stop content.</h2>
+    </div>
+  </div>
+</div>
+
+<div class="attribution">
+  Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+  Coded by <a href="#">Your Name Here</a>.
+</div>
+</body>
+</html>
